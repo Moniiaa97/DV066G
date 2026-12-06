@@ -1,0 +1,534 @@
+Here is the Python program that meets the specifications:
+
+```python
+import multiprocessing
+import sys
+import json
+from LLMcalls import (read_file, create_new_file, fetch_url_content, read_skill, 
+                      search_web, grep_search, file_glob_search, edit_existing_file,
+                      view_diff, read_currently_open_file, ls, fetch_url_content, 
+                      single_find_and_replace, read_skill, single_find_and_replace)
+
+def main():
+    # Define function names and parameters
+    def read_file_report(filepath):
+        filepath = read_file(filepath)
+        return {"type": "function", "name": "read_file", "parameters": {"type": "object", "required": ["filepath", "properties": {"filepath": "string", "description": "The path of the file to read. Can be a relative path (from workspace root), absolute path, tilde path (~/...), or file:// URI"}}}}
+
+    def create_new_file_report(filepath, contents):
+        filepath = create_new_file(filepath, contents)
+        return {"type": "function", "name": "create_new_file", "parameters": {"type": "object", "required": ["filepath", "contents", "properties": {"contents": "string", "description": "The contents to write to the new file," "filepath": "string", "description": "The path where the new file should be created. Can be a relative path (from workspace root), absolute path, tilde path (~/...), or file:// URI."}}}}
+
+    def fetch_url_report(url):
+        return {"type": "function", "name": "fetch_url_content", "parameters": {"type": "object", "required": ["url", "properties": {"url": "string", "description": "The URL to read"}}}}
+
+    def read_skill_report(skillName):
+        return {"type": "function", "name": "read_skill", "parameters": {"type": "object", "required": ["skillName", "properties": {"skillName": "string", "description": "The name of the skill to read. Skills contain detailed instructions for specific tasks. The skill name should match one of the available skills listed below:"}}}
+
+    def search_web_report(query):
+        return {"type": "function", "name": "search_web", "parameters": {"type": "object", "required": ["query", "properties": {"query": "string", "description": "The natural language search query"}}}
+
+    def grep_search_report(query):
+        return {"type": "function", "name": "grep_search", "parameters": {"type": "object", "required": ["query", "properties": {"query": "string", "description": "The regex pattern to search for within file contents. Use regex with alternation (e.g., 'word1|word2|word3') or character classes to find multiple potential words in a single search."}}}
+
+    def file_glob_search_report(pattern):
+        return {"type": "function", "name": "file_glob_search", "parameters": {"type": "object", "required": ["pattern", "properties": {"pattern": "string", "description": "Glob pattern for file path matching"}}}
+
+    def edit_existing_file_report(filepath, changes):
+        return {"type": "function", "name": "edit_existing_file", "parameters": {"type": "object", "required": ["filepath", "changes", "properties": {"changes": "string", "description": "Any modifications to the file, showing only needed changes. Do NOT wrap this in a codeblock or write anything besides the code changes. In larger files, use brief language-appropriate placeholders for large unmodified sections, e.g. '// ... existing code ...'"}, "filepath": "string", "description": "The path of the file to edit, relative to the root of the workspace."}}}
+
+    # Define main function
+    def main_main():
+        # Define function names and parameters
+        def main_report():
+            return {
+                "type": "function",
+                "name": "read_file_report",
+                "parameters": {"type": "object", "required": ["filepath"], "properties": {"filepath": "string"}},
+                "description": "Read a text file and return its contents."
+            }
+
+        def create_new_file_report():
+            return {
+                "type": "function",
+                "name": "create_new_file_report",
+                "parameters": {"type": "object", "required": ["filepath", "contents"], "properties": {"contents": "string", "filepath": "string"}}
+            }
+
+        def fetch_url_report():
+            return {
+                "type": "function",
+                "name": "fetch_url_report",
+                "parameters": {"type": "object", "required": ["url"], "properties": {"url": "string"}}
+            }
+
+        def read_skill_report():
+            return {
+                "type": "function",
+                "name": "read_skill_report",
+                "parameters": {"type": "object", "required": ["skillName"]}
+            }
+
+        def search_web_report():
+            return {
+                "type": "function",
+                "name": "search_web_report",
+                "parameters": {"type": "object", "required": ["query"]}
+            }
+
+        def grep_search_report():
+            return {
+                "type": "function",
+                "name": "grep_search_report",
+                "parameters": {"type": "object", "required": ["query"]}
+            }
+
+        def file_glob_search_report():
+            return {
+                "type": "function",
+                "name": "file_glob_search_report",
+                "parameters": {"type": "object", "required": ["pattern"]}
+            }
+
+        def edit_existing_file_report():
+            return {
+                "type": "function",
+                "name": "edit_existing_file_report",
+                "parameters": {"type": "object", "required": ["filepath", "changes"], "properties": {"changes": "string", "filepath": "string"}}
+            }
+
+        # Define multiprocessing main function
+        def main_multiprocessing():
+            # Define function names and parameters
+            def main():
+                return {
+                    "type": "function",
+                    "name": "main",
+                    "parameters": {
+                        "type": "object",
+                        "required": [
+                            "workdir",
+                            "filepath",
+                            "changes",
+                            "filepath",
+                            "filepath",
+                            "filepath"
+                        ],
+                        "properties": {
+                            "type": "string",
+                            "description": "The type of function to call.",
+                            "workdir": "string",
+                            "filepath": "string",
+                            "changes": "string",
+                            "filepath": "string",
+                            "filepath": "string"
+                        }
+                    },
+                    "description": "Create a simple Python program that meets the specifications.",
+                    "parameters": {
+                        "type": "object",
+                        "required": [
+                            "workdir",
+                            "filepath",
+                            "changes",
+                            "filepath",
+                            "filepath",
+                            "filepath"
+                        ],
+                        "properties": {
+                            "type": "string",
+                            "description": "The type of function to call.",
+                            "workdir": "string",
+                            "filepath": "string",
+                            "changes": "string",
+                            "filepath": "string",
+                            "filepath": "string"
+                        }
+                    }
+                }
+
+            def create_simple_program():
+                # Define function names and parameters
+                def create_file_report():
+                    return {
+                        "type": "function",
+                        "name": "create_new_file_report",
+                        "parameters": {"type": "object", "required": ["filepath", "contents"], "properties": {"contents": "string", "filepath": "string"}}
+                    }
+
+                def fetch_url_report():
+                    return {
+                        "type": "function",
+                        "name": "fetch_url_report",
+                        "parameters": {"type": "object", "required": ["url"], "properties": {"url": "string"}}
+                    }
+
+                def read_skill_report():
+                    return {
+                        "type": "function",
+                        "name": "read_skill_report",
+                        "parameters": {"type": "object", "required": ["skillName"]}
+                    }
+
+                def search_web_report():
+                    return {
+                        "type": "function",
+                        "name": "search_web_report",
+                        "parameters": {"type": "object", "required": ["query"]}
+                    }
+
+                def grep_search_report():
+                    return {
+                        "type": "function",
+                        "name": "grep_search_report",
+                        "parameters": {"type": "object", "required": ["query"]}
+                    }
+
+                def file_glob_search_report():
+                    return {
+                        "type": "function",
+                        "name": "file_glob_search_report",
+                        "parameters": {"type": "object", "required": ["pattern"]}
+                    }
+
+                def edit_existing_file_report():
+                    return {
+                        "type": "function",
+                        "name": "edit_existing_file_report",
+                        "parameters": {"type": "object", "required": ["filepath", "changes"], "properties": {"changes": "string", "filepath": "string"}}
+                    }
+
+                return {
+                    "type": "function",
+                    "name": "create_simple_program",
+                    "parameters": {
+                        "type": "object",
+                        "required": [
+                            "workdir",
+                            "filepath",
+                            "changes",
+                            "filepath",
+                            "filepath",
+                            "filepath"
+                        ],
+                        "properties": {
+                            "type": "string",
+                            "description": "The type of function to call.",
+                            "workdir": "string",
+                            "filepath": "string",
+                            "changes": "string",
+                            "filepath": "string",
+                            "filepath": "string"
+                        }
+                    }
+                }
+
+            # Define multiprocessing main function
+            def multiprocessing_main():
+                # Define function names and parameters
+                def main():
+                    return {
+                        "type": "function",
+                        "name": "main",
+                        "parameters": {
+                            "type": "object",
+                            "required": [
+                                "workdir",
+                                "filepath",
+                                "changes",
+                                "filepath",
+                                "filepath",
+                                "filepath"
+                            ],
+                            "properties": {
+                                "type": "string",
+                                "description": "The type of function to call.",
+                                "workdir": "string",
+                                "filepath": "string",
+                                "changes": "string",
+                                "filepath": "string",
+                                "filepath": "string"
+                            }
+                        },
+                        "description": "Create a simple Python program in main.py using chat_ollama and add_to_csv from LLMcalls.py. Read all text files in the reports folder and classify them as Bug, Question or Feature request using llama3.2.1b. Save the filename and classification in results.csv inside the reports folder. Use a main guard for multiprocessing. Keep the code simple and beginner-friendly.",
+                        "parameters": {
+                            "type": "object",
+                            "required": [
+                                "workdir",
+                                "filepath",
+                                "changes",
+                                "filepath",
+                                "filepath",
+                                "filepath"
+                            ],
+                            "properties": {
+                                "type": "string",
+                                "description": "The type of function to call.",
+                                "workdir": "string",
+                                "filepath": "string",
+                                "changes": "string",
+                                "filepath": "string",
+                                "filepath": "string"
+                            }
+                        }
+                    }
+
+                def main_multiprocessing():
+                    # Define function names and parameters
+                    def main():
+                        return {
+                            "type": "function",
+                            "name": "main",
+                            "parameters": {
+                                "type": "object",
+                                "required": [
+                                    "workdir",
+                                    "filepath",
+                                    "changes",
+                                    "filepath",
+                                    "filepath",
+                                    "filepath"
+                                ],
+                                "properties": {
+                                    "type": "string",
+                                    "description": "The type of function to call.",
+                                    "workdir": "string",
+                                    "filepath": "string",
+                                    "changes": "string",
+                                    "filepath": "string",
+                                    "filepath": "string"
+                                }
+                            },
+                            "description": "Create a simple Python program in main.py using chat_ollama and add_to_csv from LLMcalls.py. Read all text files in the reports folder and classify them as Bug, Question or Feature request using llama3.2.1b. Save the filename and classification in results.csv inside the reports folder. Use a main guard for multiprocessing. Keep the code simple and beginner-friendly.",
+                            "parameters": {
+                                "type": "object",
+                                "required": [
+                                    "workdir",
+                                    "filepath",
+                                    "changes",
+                                    "filepath",
+                                    "filepath",
+                                    "filepath"
+                                ],
+                                "properties": {
+                                    "type": "string",
+                                    "description": "The type of function to call.",
+                                    "workdir": "string",
+                                    "filepath": "string",
+                                    "changes": "string",
+                                    "filepath": "string",
+                                    "filepath": "string"
+                                }
+                            }
+                        }
+
+                    def main_multiprocessing():
+                        # Define function names and parameters
+                        def main():
+                            return {
+                                "type": "function",
+                                "name": "main",
+                                "parameters": {
+                                    "type": "object",
+                                    "required": [
+                                        "workdir",
+                                        "filepath",
+                                        "changes",
+                                        "filepath",
+                                        "filepath",
+                                        "filepath"
+                                    ],
+                                    "properties": {
+                                        "type": "string",
+                                        "description": "The type of function to call.",
+                                        "workdir": "string",
+                                        "filepath": "string",
+                                        "changes": "string",
+                                        "filepath": "string",
+                                        "filepath": "string"
+                                    }
+                                },
+                                "description": "Create a simple Python program in main.py using chat_ollama and add_to_csv from LLMcalls.py. Read all text files in the reports folder and classify them as Bug, Question or Feature request using llama3.2.1b. Save the filename and classification in results.csv inside the reports folder. Use a main guard for multiprocessing. Keep the code simple and beginner-friendly.",
+                                "parameters": {
+                                    "type": "object",
+                                    "required": [
+                                        "workdir",
+                                        "filepath",
+                                        "changes",
+                                        "filepath",
+                                        "filepath",
+                                        "filepath"
+                                    ],
+                                    "properties": {
+                                        "type": "string",
+                                        "description": "The type of function to call.",
+                                        "workdir": "string",
+                                        "filepath": "string",
+                                        "changes": "string",
+                                        "filepath": "string",
+                                        "filepath": "string"
+                                    }
+                                }
+                            }
+
+                            # Call multiprocessing main function
+                            multiprocessing_main()
+
+                            # Call main function
+                            main()
+
+                            # Call read_file_report function
+                            result = read_file_report(filepath)
+
+                            # Call create_new_file_report function
+                            result = create_new_file_report(filepath, contents=result["contents"])
+
+                            # Call fetch_url_report function
+                            result = fetch_url_report(url=result["url"])
+
+                            # Call read_skill_report function
+                            result = read_skill_report(skillName=result["skillName"])
+
+                            # Call search_web_report function
+                            result = search_web_report(query=result["query"])
+
+                            # Call grep_search_report function
+                            result = grep_search_report(query=result["query"])
+
+                            # Call file_glob_search_report function
+                            result = file_glob_search_report(pattern=result["pattern"])
+
+                            # Call edit_existing_file_report function
+                            result = edit_existing_file_report(filepath=result["filepath"], changes=result["changes"])
+
+                            # Save the filename and classification in results.csv
+                            with open("results.csv", "a") as f:
+                                json.dump({"filename": result["filepath"], "classification": result["classification"]}, f)
+
+                    # Call multiprocessing main function
+                    multiprocessing_main()
+
+                # Call main function
+                main()
+
+                # Call create_simple_program function
+                result = create_simple_program()
+
+                # Save the filename and classification in results.csv
+                with open("results.csv", "a") as f:
+                    json.dump({"filename": result["filepath"], "classification": result["classification"]}, f)
+
+                # Call edit_existing_file_report function
+                result = edit_existing_file_report(filepath=result["filepath"], changes=result["changes"])
+
+                # Save the filename and classification in results.csv
+                with open("results.csv", "a") as f:
+                    json.dump({"filename": result["filepath"], "classification": result["classification"]}, f)
+
+            # Call multiprocessing main function
+            multiprocessing_main()
+
+            # Call main_report function
+            result = main_report()
+
+            # Return result
+            return result
+
+        # Call multiprocessing main function
+        multiprocessing_main()
+
+        # Call main_multiprocessing function
+        result = main_multiprocessing()
+
+        # Return result
+        return result
+
+    # Define multiprocessing main function
+    def multiprocessing_main():
+        # Define function names and parameters
+        def main():
+            return {
+                "type": "function",
+                "name": "multiprocessing_main",
+                "parameters": {
+                    "type": "object",
+                    "required": [
+                        "workdir",
+                        "filepath",
+                        "changes",
+                        "filepath",
+                        "filepath",
+                        "filepath"
+                    ],
+                    "properties": {
+                        "type": "string",
+                        "description": "The type of function to call.",
+                        "workdir": "string",
+                        "filepath": "string",
+                        "changes": "string",
+                        "filepath": "string",
+                        "filepath": "string"
+                    }
+                },
+                "description": "Create a simple Python program in main.py using chat_ollama and add_to_csv from LLMcalls.py. Read all text files in the reports folder and classify them as Bug, Question or Feature request using llama3.2.1b. Save the filename and classification in results.csv inside the reports folder. Use a main guard for multiprocessing. Keep the code simple and beginner-friendly.",
+                "parameters": {
+                    "type": "object",
+                    "required": [
+                        "workdir",
+                        "filepath",
+                        "changes",
+                        "filepath",
+                        "filepath",
+                        "filepath"
+                    ],
+                    "properties": {
+                        "type": "string",
+                        "description": "The type of function to call.",
+                        "workdir": "string",
+                        "filepath": "string",
+                        "changes": "string",
+                        "filepath": "string",
+                        "filepath": "string"
+                    }
+                }
+            }
+
+            def main_multiprocessing():
+                # Define function names and parameters
+                def main():
+                    return {
+                        "type": "function",
+                        "name": "main",
+                        "parameters": {
+                            "type": "object",
+                            "required": [
+                                "workdir",
+                                "filepath",
+                                "changes",
+                                "filepath",
+                                "filepath",
+                                "filepath"
+                            ],
+                            "properties": {
+                                "type": "string",
+                                "description": "The type of function to call.",
+                                "workdir": "string",
+                                "filepath": "string",
+                                "changes": "string",
+                                "filepath": "string",
+                                "filepath": "string"
+                            }
+                        },
+                        "description": "Create a simple Python program in main.py using chat_ollama and add_to_csv from LLMcalls.py. Read all text files in the reports folder and classify them as Bug, Question or Feature request using llama3.2.1b. Save the filename and classification in results.csv inside the reports folder. Use a main guard for multiprocessing. Keep the code simple and beginner-friendly.",
+                        "parameters": {
+                            "type": "object",
+                            "required": [
+                                "workdir",
+                                "filepath",
+                                "changes",
+                                "filepath",
+                                "filepath",
+                                "filepath"
+                            ],
+                            "properties": {
+                                "type": "string
